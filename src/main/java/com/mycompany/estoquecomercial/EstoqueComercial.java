@@ -1,10 +1,10 @@
 package com.mycompany.estoquecomercial;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class EstoqueComercial {
-
 
     public static void main(String[] args) {
         ArrayList<Produto> estoque = new ArrayList<>();
@@ -15,25 +15,35 @@ public class EstoqueComercial {
 
     public static void exibirMenu(ArrayList<Produto> estoque, Scanner sc) {
         int opcao;
-
+        
         do {
-            System.out.println("\n===== MENU PRINCIPAL =====");
-            System.out.println("1 - Cadastrar Produto");
-            System.out.println("2 - Movimentação");
-            System.out.println("3 - Reajuste de Preços");
-            System.out.println("4 - Relatórios");
-            System.out.println("0 - Finalizar");
-            System.out.print("Escolha uma opção: ");
+            // Monta todo o menu em uma única string
+            String menu = """
+                ===== MENU PRINCIPAL =====
+                1 - Cadastrar Produto
+                2 - Movimentação
+                3 - Reajuste de Preços
+                4 - Relatórios
+                0 - Finalizar
 
-            opcao = sc.nextInt();
+                Digite a opção desejada:
+                """;
 
+            // Mostra o menu e lê a opção direto do usuário
+            opcao = Integer.parseInt(JOptionPane.showInputDialog(menu));
+
+            // Executa a opção
             switch (opcao) {
-                case 1 -> CadastroProdutoVisual.exibir(estoque, sc);
-                //case 2 -> movimentacao(estoque, sc);
-                case 3 -> ReajusteVisual.exibir(estoque, sc);
-                //case 4 -> relatorios(estoque, sc);
-                case 0 -> System.out.println("Sistema finalizado.");
-                default -> System.out.println("Opção inválida!");
+                case 1 ->
+                    CadastroProdutoVisual.exibir(estoque, sc);
+                // case 2 -> movimentacao(estoque, sc);
+                case 3 ->
+                    ReajusteVisual.exibir(estoque, sc);
+                // case 4 -> relatorios(estoque, sc);
+                case 0 ->
+                    JOptionPane.showMessageDialog(null, "Sistema finalizado.");
+                default ->
+                    JOptionPane.showMessageDialog(null, "Opção inválida!");
             }
 
         } while (opcao != 0);
