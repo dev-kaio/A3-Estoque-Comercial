@@ -1,4 +1,4 @@
-package com.mycompany.estoquecomercial.Classes;
+package com.mycompany.estoquecomercial;
 
 public class Produto {
     private String nome;

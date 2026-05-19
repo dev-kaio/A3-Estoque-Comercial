@@ -1,6 +1,4 @@
-package com.mycompany.estoquecomercial.Visualizacao;
-
-import com.mycompany.estoquecomercial.Classes.Produto;
+package com.mycompany.estoquecomercial;
 
 import java.util.ArrayList;
 import java.util.Scanner;
