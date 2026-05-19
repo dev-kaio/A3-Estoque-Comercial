@@ -1,6 +1,7 @@
 package com.mycompany.estoquecomercial;
 
 import com.mycompany.estoquecomercial.Classes.Produto;
+import com.mycompany.estoquecomercial.Visualizacao.CadastroProdutoVisual;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -30,7 +31,7 @@ public class EstoqueComercial {
             opcao = sc.nextInt();
 
             switch (opcao) {
-                case 1 -> cadastrarProduto(estoque, sc);
+                case 1 -> CadastroProdutoVisual.exibir(estoque, sc);
                 case 2 -> movimentacao(estoque, sc);
                 case 3 -> reajustePrecos(estoque, sc);
                 case 4 -> relatorios(estoque, sc);
