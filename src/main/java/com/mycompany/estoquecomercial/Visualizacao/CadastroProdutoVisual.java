@@ -48,19 +48,19 @@ public class CadastroProdutoVisual {
                     } while (existe);
 
                     double preco = 0;
-                    while (preco <= 0){
+                    while (preco <= 0) {
                         System.out.println("Informe o preço");
                         preco = sc.nextDouble();
-                        if (preco <= 0){
+                        if (preco <= 0) {
                             System.out.println("Preço Inválido");
                         }
                     }
 
                     int quantidade = 0;
-                    while (quantidade <= 0){
+                    while (quantidade <= 0) {
                         System.out.println("Informe a quantidade");
                         quantidade = sc.nextInt();
-                        if (quantidade <= 0){
+                        if (quantidade <= 0) {
                             System.out.println("Quantidade inválida");
                         }
                     }
@@ -72,11 +72,11 @@ public class CadastroProdutoVisual {
                     System.out.println("Você deseja adicionar o produto ao estoque? (S/N): ");
                     String confirma = sc.nextLine();
 
-                    if (confirma.equalsIgnoreCase("S")){
+                    if (confirma.equalsIgnoreCase("S")) {
                         Produto novoProduto = new Produto(nome, preco, unidade, quantidade);
                         estoque.add(novoProduto);
                         System.out.println("Produto adicionado.");
-                    }else{
+                    } else {
                         System.out.println("Inclusão cancelada.");
                     }
 
