@@ -65,6 +65,7 @@ public class CadastroProdutoVisual {
                         }
                     }
 
+                    sc.nextLine();
                     System.out.println("Informe a unidade de medida");
                     String unidade = sc.nextLine();
 
