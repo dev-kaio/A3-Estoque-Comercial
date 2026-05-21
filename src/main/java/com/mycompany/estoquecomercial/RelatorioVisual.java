@@ -1,6 +1,7 @@
-package com.mycompany.estoquecomercial.Visualizacao;
+package com.mycompany.estoquecomercial;
 
-import com.mycompany.estoquecomercial.Classes.Produto;
+import com.mycompany.estoquecomercial.Produto;
+
 import java.awt.Font;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -18,14 +19,14 @@ public class RelatorioVisual {
 
         do {
             opcao = JOptionPane.showInputDialog(
-                null,
-                "===== RELATÓRIOS =====\n\n"
-                + "1 - Lista de Preços\n"
-                + "2 - Balanço Físico-Financeiro\n"
-                + "0 - Retornar\n\n"
-                + "Escolha uma opção:",
-                "Menu de Relatórios",
-                JOptionPane.QUESTION_MESSAGE
+                    null,
+                    "===== RELATÓRIOS =====\n\n"
+                            + "1 - Lista de Preços\n"
+                            + "2 - Balanço Físico-Financeiro\n"
+                            + "0 - Retornar\n\n"
+                            + "Escolha uma opção:",
+                    "Menu de Relatórios",
+                    JOptionPane.QUESTION_MESSAGE
             );
 
             if (opcao == null) {
@@ -43,19 +44,19 @@ public class RelatorioVisual {
 
                 case "0":
                     JOptionPane.showMessageDialog(
-                        null,
-                        "Retornando ao menu principal...",
-                        "Relatórios",
-                        JOptionPane.INFORMATION_MESSAGE
+                            null,
+                            "Retornando ao menu principal...",
+                            "Relatórios",
+                            JOptionPane.INFORMATION_MESSAGE
                     );
                     break;
 
                 default:
                     JOptionPane.showMessageDialog(
-                        null,
-                        "Opção inválida. Tente novamente.",
-                        "Erro",
-                        JOptionPane.ERROR_MESSAGE
+                            null,
+                            "Opção inválida. Tente novamente.",
+                            "Erro",
+                            JOptionPane.ERROR_MESSAGE
                     );
                     break;
             }
@@ -66,10 +67,10 @@ public class RelatorioVisual {
     private static void listaDePrecos(ArrayList<Produto> estoque) {
         if (estoque.isEmpty()) {
             JOptionPane.showMessageDialog(
-                null,
-                "Nenhum produto cadastrado.",
-                "Lista de Preços",
-                JOptionPane.INFORMATION_MESSAGE
+                    null,
+                    "Nenhum produto cadastrado.",
+                    "Lista de Preços",
+                    JOptionPane.INFORMATION_MESSAGE
             );
             return;
         }
@@ -77,8 +78,8 @@ public class RelatorioVisual {
         ArrayList<Produto> produtosOrdenados = new ArrayList<>(estoque);
 
         Collections.sort(
-            produtosOrdenados,
-            Comparator.comparing(Produto::getNome, String.CASE_INSENSITIVE_ORDER)
+                produtosOrdenados,
+                Comparator.comparing(Produto::getNome, String.CASE_INSENSITIVE_ORDER)
         );
 
         NumberFormat moeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
@@ -92,10 +93,10 @@ public class RelatorioVisual {
 
         for (Produto produto : produtosOrdenados) {
             relatorio.append(String.format(
-                "%-25s %-15s %-15s%n",
-                produto.getNome(),
-                produto.getUnidade(),
-                moeda.format(produto.getPreco())
+                    "%-25s %-15s %-15s%n",
+                    produto.getNome(),
+                    produto.getUnidade(),
+                    moeda.format(produto.getPreco())
             ));
         }
 
@@ -105,10 +106,10 @@ public class RelatorioVisual {
     private static void balancoFisicoFinanceiro(ArrayList<Produto> estoque) {
         if (estoque.isEmpty()) {
             JOptionPane.showMessageDialog(
-                null,
-                "Nenhum produto cadastrado.",
-                "Balanço Físico-Financeiro",
-                JOptionPane.INFORMATION_MESSAGE
+                    null,
+                    "Nenhum produto cadastrado.",
+                    "Balanço Físico-Financeiro",
+                    JOptionPane.INFORMATION_MESSAGE
             );
             return;
         }
@@ -116,8 +117,8 @@ public class RelatorioVisual {
         ArrayList<Produto> produtosOrdenados = new ArrayList<>(estoque);
 
         Collections.sort(
-            produtosOrdenados,
-            Comparator.comparing(Produto::getNome, String.CASE_INSENSITIVE_ORDER)
+                produtosOrdenados,
+                Comparator.comparing(Produto::getNome, String.CASE_INSENSITIVE_ORDER)
         );
 
         NumberFormat moeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
@@ -130,28 +131,28 @@ public class RelatorioVisual {
         relatorio.append("BALANÇO FÍSICO-FINANCEIRO\n");
         relatorio.append("--------------------------------------------------------------------------------------\n");
         relatorio.append(String.format(
-            "%-22s %-10s %-18s %-12s %-18s%n",
-            "Produto",
-            "Unidade",
-            "Preço Unitário",
-            "Quantidade",
-            "Preço Total"
+                "%-22s %-10s %-18s %-12s %-18s%n",
+                "Produto",
+                "Unidade",
+                "Preço Unitário",
+                "Quantidade",
+                "Preço Total"
         ));
         relatorio.append("--------------------------------------------------------------------------------------\n");
 
         for (Produto produto : produtosOrdenados) {
-            double precoTotal = produto.getPreco() * produto.getQuantidade();
+            double precoTotal = produto.getPreco() * produto.getQuantidadeEstoque();
 
-            totalItens += produto.getQuantidade();
+            totalItens += produto.getQuantidadeEstoque();
             valorTotalEstoque += precoTotal;
 
             relatorio.append(String.format(
-                "%-22s %-10s %-18s %-12d %-18s%n",
-                produto.getNome(),
-                produto.getUnidade(),
-                moeda.format(produto.getPreco()),
-                produto.getQuantidade(),
-                moeda.format(precoTotal)
+                    "%-22s %-10s %-18s %-12d %-18s%n",
+                    produto.getNome(),
+                    produto.getUnidade(),
+                    moeda.format(produto.getPreco()),
+                    produto.getQuantidadeEstoque(),
+                    moeda.format(precoTotal)
             ));
         }
 
@@ -171,10 +172,10 @@ public class RelatorioVisual {
         scroll.setPreferredSize(new java.awt.Dimension(750, 400));
 
         JOptionPane.showMessageDialog(
-            null,
-            scroll,
-            titulo,
-            JOptionPane.INFORMATION_MESSAGE
+                null,
+                scroll,
+                titulo,
+                JOptionPane.INFORMATION_MESSAGE
         );
     }
 }

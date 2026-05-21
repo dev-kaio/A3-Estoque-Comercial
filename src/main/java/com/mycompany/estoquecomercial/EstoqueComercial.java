@@ -34,7 +34,7 @@ public class EstoqueComercial {
                 case 1 -> CadastroProdutoVisual.exibir(estoque);
                 // case 2 -> movimentacao(estoque, sc);
                 case 3 -> ReajusteVisual.exibir(estoque, sc);
-                case 4 -> RelatorioVisual.exibir(estoque, sc);
+                case 4 -> RelatorioVisual.exibir(estoque);
                 case 0 -> JOptionPane.showMessageDialog(null, "Sistema finalizado.");
                 default -> JOptionPane.showMessageDialog(null, "Opção inválida!");
             }
