@@ -1,136 +1,180 @@
+package com.mycompany.estoquecomercial.Visualizacao;
 
-package com.mycompany.estoquecomercial;
-
+import com.mycompany.estoquecomercial.Classes.Produto;
+import java.awt.Font;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Locale;
-import java.util.Scanner;
+import javax.swing.JOptionPane;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 
 public class RelatorioVisual {
 
-    public static void exibir(ArrayList<Produto> estoque, Scanner sc) {
-        int opcao;
+    public static void exibir(ArrayList<Produto> estoque) {
+        String opcao;
 
         do {
-            System.out.println("\n===== RELATÓRIOS =====");
-            System.out.println("1 - Lista de Preços");
-            System.out.println("2 - Balanço Físico-Financeiro");
-            System.out.println("0 - Retornar");
-            System.out.print("Escolha uma opção: ");
+            opcao = JOptionPane.showInputDialog(
+                null,
+                "===== RELATÓRIOS =====\n\n"
+                + "1 - Lista de Preços\n"
+                + "2 - Balanço Físico-Financeiro\n"
+                + "0 - Retornar\n\n"
+                + "Escolha uma opção:",
+                "Menu de Relatórios",
+                JOptionPane.QUESTION_MESSAGE
+            );
 
-            opcao = lerInteiro(sc);
+            if (opcao == null) {
+                return;
+            }
 
-            switch (opcao) {
-                case 1:
+            switch (opcao.trim()) {
+                case "1":
                     listaDePrecos(estoque);
                     break;
 
-                case 2:
+                case "2":
                     balancoFisicoFinanceiro(estoque);
                     break;
 
-                case 0:
-                    System.out.println("Retornando ao menu principal...");
+                case "0":
+                    JOptionPane.showMessageDialog(
+                        null,
+                        "Retornando ao menu principal...",
+                        "Relatórios",
+                        JOptionPane.INFORMATION_MESSAGE
+                    );
                     break;
 
                 default:
-                    System.out.println("Opção inválida. Tente novamente.");
+                    JOptionPane.showMessageDialog(
+                        null,
+                        "Opção inválida. Tente novamente.",
+                        "Erro",
+                        JOptionPane.ERROR_MESSAGE
+                    );
                     break;
             }
 
-        } while (opcao != 0);
+        } while (!opcao.trim().equals("0"));
     }
 
     private static void listaDePrecos(ArrayList<Produto> estoque) {
         if (estoque.isEmpty()) {
-            System.out.println("\nNenhum produto cadastrado.");
+            JOptionPane.showMessageDialog(
+                null,
+                "Nenhum produto cadastrado.",
+                "Lista de Preços",
+                JOptionPane.INFORMATION_MESSAGE
+            );
             return;
         }
 
         ArrayList<Produto> produtosOrdenados = new ArrayList<>(estoque);
 
-        Collections.sort(produtosOrdenados, Comparator.comparing(Produto::getNome));
+        Collections.sort(
+            produtosOrdenados,
+            Comparator.comparing(Produto::getNome, String.CASE_INSENSITIVE_ORDER)
+        );
 
         NumberFormat moeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
 
-        System.out.println("\n===== LISTA DE PREÇOS =====");
-        System.out.printf("%-25s %-15s %-15s%n", "Produto", "Unidade", "Preço");
-        System.out.println("----------------------------------------------------------");
+        StringBuilder relatorio = new StringBuilder();
+
+        relatorio.append("LISTA DE PREÇOS\n");
+        relatorio.append("------------------------------------------------------------\n");
+        relatorio.append(String.format("%-25s %-15s %-15s%n", "Produto", "Unidade", "Preço"));
+        relatorio.append("------------------------------------------------------------\n");
 
         for (Produto produto : produtosOrdenados) {
-            System.out.printf(
+            relatorio.append(String.format(
                 "%-25s %-15s %-15s%n",
                 produto.getNome(),
                 produto.getUnidade(),
                 moeda.format(produto.getPreco())
-            );
+            ));
         }
+
+        mostrarRelatorio("Lista de Preços", relatorio.toString());
     }
 
     private static void balancoFisicoFinanceiro(ArrayList<Produto> estoque) {
         if (estoque.isEmpty()) {
-            System.out.println("\nNenhum produto cadastrado.");
+            JOptionPane.showMessageDialog(
+                null,
+                "Nenhum produto cadastrado.",
+                "Balanço Físico-Financeiro",
+                JOptionPane.INFORMATION_MESSAGE
+            );
             return;
         }
 
         ArrayList<Produto> produtosOrdenados = new ArrayList<>(estoque);
 
-        Collections.sort(produtosOrdenados, Comparator.comparing(Produto::getNome));
+        Collections.sort(
+            produtosOrdenados,
+            Comparator.comparing(Produto::getNome, String.CASE_INSENSITIVE_ORDER)
+        );
 
         NumberFormat moeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
 
         int totalItens = 0;
         double valorTotalEstoque = 0;
 
-        System.out.println("\n===== BALANÇO FÍSICO-FINANCEIRO =====");
-        System.out.printf(
-            "%-25s %-12s %-18s %-12s %-18s%n",
+        StringBuilder relatorio = new StringBuilder();
+
+        relatorio.append("BALANÇO FÍSICO-FINANCEIRO\n");
+        relatorio.append("--------------------------------------------------------------------------------------\n");
+        relatorio.append(String.format(
+            "%-22s %-10s %-18s %-12s %-18s%n",
             "Produto",
             "Unidade",
             "Preço Unitário",
             "Quantidade",
             "Preço Total"
-        );
-
-        System.out.println("--------------------------------------------------------------------------------------");
+        ));
+        relatorio.append("--------------------------------------------------------------------------------------\n");
 
         for (Produto produto : produtosOrdenados) {
-            double precoTotal = produto.getPreco() * produto.getQuantidadeEstoque();
+            double precoTotal = produto.getPreco() * produto.getQuantidade();
 
-            totalItens += produto.getQuantidadeEstoque();
+            totalItens += produto.getQuantidade();
             valorTotalEstoque += precoTotal;
 
-            System.out.printf(
-                "%-25s %-12s %-18s %-12d %-18s%n",
+            relatorio.append(String.format(
+                "%-22s %-10s %-18s %-12d %-18s%n",
                 produto.getNome(),
                 produto.getUnidade(),
                 moeda.format(produto.getPreco()),
-                produto.getQuantidadeEstoque(),
+                produto.getQuantidade(),
                 moeda.format(precoTotal)
-            );
+            ));
         }
 
-        System.out.println("--------------------------------------------------------------------------------------");
-        System.out.println("Total de itens no estoque: " + totalItens);
-        System.out.println("Valor total do estoque: " + moeda.format(valorTotalEstoque));
+        relatorio.append("--------------------------------------------------------------------------------------\n");
+        relatorio.append("Total de itens no estoque: ").append(totalItens).append("\n");
+        relatorio.append("Valor total do estoque: ").append(moeda.format(valorTotalEstoque)).append("\n");
+
+        mostrarRelatorio("Balanço Físico-Financeiro", relatorio.toString());
     }
 
-    private static int lerInteiro(Scanner sc) {
-        while (true) {
-            try {
-                String entrada = sc.nextLine().trim();
+    private static void mostrarRelatorio(String titulo, String texto) {
+        JTextArea areaTexto = new JTextArea(texto);
+        areaTexto.setEditable(false);
+        areaTexto.setFont(new Font("Monospaced", Font.PLAIN, 12));
 
-                if (entrada.isEmpty()) {
-                    continue;
-                }
+        JScrollPane scroll = new JScrollPane(areaTexto);
+        scroll.setPreferredSize(new java.awt.Dimension(750, 400));
 
-                return Integer.parseInt(entrada);
-
-            } catch (NumberFormatException e) {
-                System.out.print("Digite um número válido: ");
-            }
-        }
+        JOptionPane.showMessageDialog(
+            null,
+            scroll,
+            titulo,
+            JOptionPane.INFORMATION_MESSAGE
+        );
     }
 }
