@@ -1,7 +1,6 @@
 
-package com.mycompany.estoquecomercial.Visualizacao;
+package com.mycompany.estoquecomercial;
 
-import com.mycompany.estoquecomercial.Classes.Produto;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -98,9 +97,9 @@ public class RelatorioVisual {
         System.out.println("--------------------------------------------------------------------------------------");
 
         for (Produto produto : produtosOrdenados) {
-            double precoTotal = produto.getPreco() * produto.getQuantidade();
+            double precoTotal = produto.getPreco() * produto.getQuantidadeEstoque();
 
-            totalItens += produto.getQuantidade();
+            totalItens += produto.getQuantidadeEstoque();
             valorTotalEstoque += precoTotal;
 
             System.out.printf(
@@ -108,7 +107,7 @@ public class RelatorioVisual {
                 produto.getNome(),
                 produto.getUnidade(),
                 moeda.format(produto.getPreco()),
-                produto.getQuantidade(),
+                produto.getQuantidadeEstoque(),
                 moeda.format(precoTotal)
             );
         }
