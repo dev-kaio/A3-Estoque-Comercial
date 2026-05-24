@@ -202,7 +202,14 @@ public class CadastroProdutoVisual {
                 + "\n\nDeseja excluir o produto?";
 
         if (confirmar(resumo)) {
-            estoque.remove(pExc);
+
+            for (int i = 0; i < estoque.length; i++){
+                if (estoque[i] == pExc) {
+                    estoque[i] = null;
+                    break;
+                    
+                }
+            }
             mostrarMensagem("Produto removido com sucesso.");
         } else {
             mostrarMensagem("Exclusão cancelada.");
