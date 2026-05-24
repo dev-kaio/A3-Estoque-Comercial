@@ -255,7 +255,7 @@ public class CadastroProdutoVisual {
 
             boolean existe = false;
             for (Produto e : estoque) {
-                if (e.getNome().equalsIgnoreCase(nome)) {
+                if (e != null && e.getNome().equalsIgnoreCase(nome)) {
                     mostrarMensagem("Produto '" + nome + "' já está em estoque. Informe outro nome.");
                     existe = true;
                     break;
@@ -334,24 +334,28 @@ public class CadastroProdutoVisual {
         int contador = 1;
 
         for (int i = 0; i < estoque.length; i++) {
+
             if (estoque[i] != null) {
                 
-            Produto p = estoque[i];
-            sb.append(contador).append(". ").append(p.getNome())
+                Produto p = estoque[i];
+
+                sb.append(contador).append(". ").append(p.getNome())
                     .append(" | Preço: ").append(p.getPreco())
                     .append(" | Unidade: ").append(p.getUnidade())
                     .append(" | Qtd: ").append(p.getQuantidadeEstoque())
                     .append("\n");
-            contador++;
+
+                contador++;
+            }
         }
         mostrarMensagem(sb.toString()); 
-    }
+    
     }
 
     /** Busca um produto pelo nome (case-insensitive). */
     private static Produto buscar(Produto[] estoque, String nome) {
         for (Produto p : estoque) {
-            if (p.getNome().equalsIgnoreCase(nome)) {
+            if (p != null && p.getNome().equalsIgnoreCase(nome)) {
                 return p;
             }
         }
