@@ -149,7 +149,15 @@ public class CadastroProdutoVisual {
     private static void consultarProduto(Produto[] estoque) {
         mostrarTitulo("Consulta");
 
-        if (estoque.isEmpty()) {
+        boolean vazio = true;
+        for (Produto p : estoque){
+            if (p != null) {
+                vazio = false;
+                break;
+            }
+        }
+
+        if (vazio) {
             mostrarMensagem("Nenhum produto cadastrado.");
             return;
         }
@@ -315,15 +323,22 @@ public class CadastroProdutoVisual {
     /** Lista todos os produtos cadastrados em uma única mensagem. */
     private static void listarTodos(Produto[] estoque) {
         StringBuilder sb = new StringBuilder("=== PRODUTOS CADASTRADOS ===\n\n");
-        for (int i = 0; i < estoque.size(); i++) {
-            Produto p = estoque.get(i);
-            sb.append(i + 1).append(". ").append(p.getNome())
+
+        int contador = 1;
+
+        for (int i = 0; i < estoque.length; i++) {
+            if (estoque[i] != null) {
+                
+            Produto p = estoque[i];
+            sb.append(contador).append(". ").append(p.getNome())
                     .append(" | Preço: ").append(p.getPreco())
                     .append(" | Unidade: ").append(p.getUnidade())
                     .append(" | Qtd: ").append(p.getQuantidadeEstoque())
                     .append("\n");
+            contador++;
         }
-        mostrarMensagem(sb.toString());
+        mostrarMensagem(sb.toString()); 
+    }
     }
 
     /** Busca um produto pelo nome (case-insensitive). */
