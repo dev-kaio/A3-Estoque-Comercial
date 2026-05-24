@@ -1,12 +1,11 @@
 package com.mycompany.estoquecomercial;
 
 import javax.swing.JOptionPane;
-import java.util.ArrayList;
-import java.util.List;
+
 
 public class CadastroProdutoVisual {
 
-    public static void exibir(ArrayList<Produto> estoque) {
+    public static void exibir(Produto[] estoque) {
 
         int opcao;
 
@@ -63,7 +62,7 @@ public class CadastroProdutoVisual {
 
     // ===================== SUB-ROTINAS DE MENU =====================
 
-    private static void incluirProduto(ArrayList<Produto> estoque) {
+    private static void incluirProduto(Produto[] estoque) {
         mostrarTitulo("Inclusão");
 
         String nome = lerNomeUnico(estoque);
@@ -83,14 +82,28 @@ public class CadastroProdutoVisual {
                 + "\n\nDeseja adicionar o produto ao estoque?";
 
         if (confirmar(resumo)) {
-            estoque.add(new Produto(nome, preco, unidade, quantidade));
-            mostrarMensagem("Produto adicionado com sucesso.");
+            
+          boolean adicionado = false;
+
+          for (int i = 0; i < estoque.length; i++) {
+              if (estoque[i] == null) {
+                 estoque[i] = new Produto(nome, preco, unidade, quantidade);
+                adicionado = true;
+                break;
+              }
+          }
+
+          if (adicionado) {
+                mostrarMensagem("Produto adicionado com sucesso.");
+          } else {
+            mostrarMensagem("Estoque cheio.");
+          }
         } else {
             mostrarMensagem("Inclusão cancelada.");
         }
     }
 
-    private static void alterarProduto(ArrayList<Produto> estoque) {
+    private static void alterarProduto(Produto[] estoque) {
         mostrarTitulo("Alteração");
 
         String nomeAlt = lerTexto("Informe o nome do produto a alterar:");
@@ -133,7 +146,7 @@ public class CadastroProdutoVisual {
         }
     }
 
-    private static void consultarProduto(ArrayList<Produto> estoque) {
+    private static void consultarProduto(Produto[] estoque) {
         mostrarTitulo("Consulta");
 
         if (estoque.isEmpty()) {
@@ -160,7 +173,7 @@ public class CadastroProdutoVisual {
         }
     }
 
-    private static void excluirProduto(ArrayList<Produto> estoque) {
+    private static void excluirProduto(Produto[] estoque) {
         mostrarTitulo("Exclusão");
 
         String nomeExc = lerTexto("Informe o nome do produto a excluir:");
@@ -214,7 +227,7 @@ public class CadastroProdutoVisual {
      * Lê um nome que ainda não esteja cadastrado no estoque.
      * Retorna null se o usuário cancelar.
      */
-    private static String lerNomeUnico(ArrayList<Produto> estoque) {
+    private static String lerNomeUnico(Produto[] estoque) {
         while (true) {
             String nome = lerTexto("Informe o nome do produto:");
             if (nome == null) return null;
@@ -300,7 +313,7 @@ public class CadastroProdutoVisual {
     }
 
     /** Lista todos os produtos cadastrados em uma única mensagem. */
-    private static void listarTodos(List<Produto> estoque) {
+    private static void listarTodos(Produto[] estoque) {
         StringBuilder sb = new StringBuilder("=== PRODUTOS CADASTRADOS ===\n\n");
         for (int i = 0; i < estoque.size(); i++) {
             Produto p = estoque.get(i);
@@ -314,8 +327,8 @@ public class CadastroProdutoVisual {
     }
 
     /** Busca um produto pelo nome (case-insensitive). */
-    private static Produto buscar(List<Produto> lista, String nome) {
-        for (Produto p : lista) {
+    private static Produto buscar(Produto[] estoque, String nome) {
+        for (Produto p : estoque) {
             if (p.getNome().equalsIgnoreCase(nome)) {
                 return p;
             }
