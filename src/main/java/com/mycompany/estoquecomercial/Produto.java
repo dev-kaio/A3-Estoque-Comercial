@@ -1,11 +1,21 @@
 package com.mycompany.estoquecomercial;
 
+/**
+ * Classe que representa um produto no estoque comercial.
+ */
 public class Produto {
     private String nome;
     private double preco;
     private String unidade; // exemplo: "kg", "litro"
     private int quantidadeEstoque;
 
+    /**
+     * Construtor para criar um novo produto.
+     * @param nome
+     * @param preco
+     * @param unidade
+     * @param quantidadeEstoque
+     */
     public Produto(String nome, double preco, String unidade, int quantidadeEstoque) {
         this.nome = nome;
         this.preco = preco;
@@ -13,6 +23,9 @@ public class Produto {
         this.quantidadeEstoque = quantidadeEstoque;
     }
 
+    /**
+     * Getters e Setters para os atributos do produto.
+     */
     public String getNome() {
         return nome;
     }
