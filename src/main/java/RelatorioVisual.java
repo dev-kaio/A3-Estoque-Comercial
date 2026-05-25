@@ -1,7 +1,3 @@
-package com.mycompany.estoquecomercial;
-
-import com.mycompany.estoquecomercial.Produto;
-
 import java.awt.Font;
 import java.text.NumberFormat;
 import java.util.ArrayList;

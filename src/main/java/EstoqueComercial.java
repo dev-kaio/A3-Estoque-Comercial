@@ -1,5 +1,3 @@
-package com.mycompany.estoquecomercial;
-
 import javax.swing.*;
 
 public class EstoqueComercial {

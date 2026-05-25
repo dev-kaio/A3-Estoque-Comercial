@@ -1,5 +1,3 @@
-package com.mycompany.estoquecomercial;
-
 import java.util.ArrayList;
 import java.util.Scanner;
 

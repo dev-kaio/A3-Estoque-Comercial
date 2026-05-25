@@ -1,5 +1,3 @@
-package com.mycompany.estoquecomercial;
-
 /**
  * Classe que representa um produto no estoque comercial.
  */
