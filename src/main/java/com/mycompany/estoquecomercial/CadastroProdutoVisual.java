@@ -5,10 +5,6 @@ import javax.swing.JOptionPane;
 
 public class CadastroProdutoVisual {
 
-    /**
-     * Exibe o menu de cadastro de produtos e direciona para as funcionalidades correspondentes.
-     * @param estoque
-     */
     public static void exibir(Produto[] estoque) {
 
         int opcao;
@@ -66,10 +62,6 @@ public class CadastroProdutoVisual {
 
     // ===================== SUB-ROTINAS DE MENU =====================
 
-    /**
-     * Realiza a inclusão de um novo produto no estoque, garantindo que o nome seja único e validando os dados de entrada.
-     * @param estoque
-     */
     private static void incluirProduto(Produto[] estoque) {
         mostrarTitulo("Inclusão");
 
@@ -111,10 +103,6 @@ public class CadastroProdutoVisual {
         }
     }
 
-    /**
-     * Permite alterar os dados de um produto existente, buscando-o pelo nome e validando as novas informações antes de salvar as alterações.
-     * @param estoque
-     */
     private static void alterarProduto(Produto[] estoque) {
         mostrarTitulo("Alteração");
 
@@ -158,10 +146,6 @@ public class CadastroProdutoVisual {
         }
     }
 
-    /**
-     * Permite consultar um produto pelo nome ou listar todos os produtos cadastrados, exibindo suas informações de forma clara e organizada.
-     * @param estoque
-     */
     private static void consultarProduto(Produto[] estoque) {
         mostrarTitulo("Consulta");
 
@@ -197,10 +181,6 @@ public class CadastroProdutoVisual {
         }
     }
 
-    /**
-     * Permite excluir um produto do estoque, buscando-o pelo nome e solicitando confirmação antes de realizar a exclusão, garantindo que o usuário tenha a chance de revisar os dados do produto antes de removê-lo definitivamente.
-     * @param estoque
-     */
     private static void excluirProduto(Produto[] estoque) {
         mostrarTitulo("Exclusão");
 
@@ -238,29 +218,18 @@ public class CadastroProdutoVisual {
 
     // ===================== SUB-ROTINAS AUXILIARES =====================
 
-    /**
-     * Exibe um título de seção usando JOptionPane para destacar a funcionalidade atual do menu.
-     * @param titulo
-     */
+    /** Exibe título de seção via JOptionPane. */
     private static void mostrarTitulo(String titulo) {
         JOptionPane.showMessageDialog(null, "=== " + titulo.toUpperCase() + " ===",
                 titulo, JOptionPane.INFORMATION_MESSAGE);
     }
 
-
-    /**
-     * Exibe uma mensagem informativa usando JOptionPane, centralizando a comunicação com o usuário e garantindo que as informações sejam apresentadas de forma clara e destacada.
-     * @param mensagem
-     */
+    /** Exibe mensagem simples via JOptionPane. */
     private static void mostrarMensagem(String mensagem) {
         JOptionPane.showMessageDialog(null, mensagem, "Informação", JOptionPane.INFORMATION_MESSAGE);
     }
 
-    /**
-     * Lê um texto do usuário usando JOptionPane, exibindo um prompt personalizado e retornando o valor digitado. Se o usuário cancelar a entrada, retorna null e exibe uma mensagem de cancelamento.
-     * @param prompt
-     * @return
-     */
+    /** Lê uma String via JOptionPane. Retorna null se cancelado. */
     private static String lerTexto(String prompt) {
         String valor = JOptionPane.showInputDialog(null, prompt, "Entrada", JOptionPane.PLAIN_MESSAGE);
         if (valor == null) {
@@ -269,11 +238,9 @@ public class CadastroProdutoVisual {
         return valor;
     }
 
-
     /**
-     * Lê um nome de produto garantindo que seja único no estoque, utilizando JOptionPane para solicitar a entrada do usuário. Se o nome já existir, exibe uma mensagem de erro e solicita um novo nome até que seja válido ou o usuário cancele a operação.
-     * @param estoque
-     * @return
+     * Lê um nome que ainda não esteja cadastrado no estoque.
+     * Retorna null se o usuário cancelar.
      */
     private static String lerNomeUnico(Produto[] estoque) {
         while (true) {
@@ -300,8 +267,8 @@ public class CadastroProdutoVisual {
     }
 
     /**
-     * Lê um preço válido (maior que 0) via JOptionPane, garantindo que o valor seja numérico e positivo. Se o usuário cancelar a entrada, retorna -1 e exibe uma mensagem de cancelamento.
-     * @return
+     * Lê um preço válido (maior que 0) via JOptionPane.
+     * Retorna -1 se o usuário cancelar.
      */
     private static double lerPreco() {
         while (true) {
@@ -324,9 +291,9 @@ public class CadastroProdutoVisual {
     }
 
     /**
-     * Lê uma quantidade válida (maior que 0 ou zero dependendo do parâmetro) via JOptionPane.
-     * @param aceitaZero
-     * @return
+     * Lê uma quantidade válida via JOptionPane.
+     * @param aceitaZero se true, aceita 0 (útil para alteração); se false, exige > 0 (inclusão).
+     * Retorna -1 se o usuário cancelar.
      */
     private static int lerQuantidade(boolean aceitaZero) {
         while (true) {
@@ -351,9 +318,8 @@ public class CadastroProdutoVisual {
     }
 
     /**
-     * Exibe uma caixa de diálogo de confirmação com a mensagem fornecida e retorna true se o usuário clicar em "Sim" ou false se clicar em "Não".
-     * @param mensagem
-     * @return
+     * Exibe caixa de confirmação Sim/Não.
+     * Retorna true se o usuário confirmar (Sim).
      */
     private static boolean confirmar(String mensagem) {
         int resposta = JOptionPane.showConfirmDialog(null, mensagem, "Confirmação",
@@ -361,11 +327,7 @@ public class CadastroProdutoVisual {
         return resposta == JOptionPane.YES_OPTION;
     }
 
-
-    /**
-     * Lista todos os produtos cadastrados no estoque, exibindo suas informações de forma organizada. Se não houver produtos, exibe uma mensagem informando que o estoque está vazio.
-     * @param estoque
-     */
+    /** Lista todos os produtos cadastrados em uma única mensagem. */
     private static void listarTodos(Produto[] estoque) {
         StringBuilder sb = new StringBuilder("=== PRODUTOS CADASTRADOS ===\n\n");
 
@@ -390,12 +352,7 @@ public class CadastroProdutoVisual {
     
     }
 
-    /**
-     * Busca um produto pelo nome, ignorando maiúsculas/minúsculas. Retorna o produto encontrado ou null se não existir.
-     * @param estoque
-     * @param nome
-     * @return
-     */
+    /** Busca um produto pelo nome (case-insensitive). */
     private static Produto buscar(Produto[] estoque, String nome) {
         for (Produto p : estoque) {
             if (p != null && p.getNome().equalsIgnoreCase(nome)) {
