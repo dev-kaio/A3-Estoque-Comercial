@@ -1,0 +1,44 @@
+-J-Duser.language=
+-J-Duser.country=
+@options
+@packages
+-encoding
+'UTF-8'
+-protected
+--release
+21
+-sourcepath
+'/home/k/IdeaProjects/EstoqueComercial/src/main/java:/home/k/IdeaProjects/EstoqueComercial/target/generated-sources/annotations'
+-encoding UTF-8 -docencoding UTF-8 -charset UTF-8
+-author
+-bottom
+'Copyright &#169; 2026. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs'
+-docencoding
+'UTF-8'
+-Xdoclint:none
+-doctitle
+'EstoqueComercial 1.0-SNAPSHOT API'
+-use
+-version
+-windowtitle
+'EstoqueComercial 1.0-SNAPSHOT API'
+com.mycompany.estoquecomercial
+/home/k/IdeaProjects/EstoqueComercial/src/main/java = 1779748218411
+/home/k/IdeaProjects/EstoqueComercial/target/generated-sources/annotations = 1779748376915
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/element-list = 1779748380579
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/overview-tree.html = 1779748380619
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/allclasses-index.html = 1779748380634
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/allpackages-index.html = 1779748380635
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/module-search-index.js = 1779748380636
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/package-search-index.js = 1779748380637
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/type-search-index.js = 1779748380638
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/member-search-index.js = 1779748380638
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/tag-search-index.js = 1779748380638
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/index-all.html = 1779748380650
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/search.html = 1779748380651
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/index.html = 1779748380653
+/home/k/IdeaProjects/EstoqueComercial/target/reports/apidocs/help-doc.html = 1779748380656
