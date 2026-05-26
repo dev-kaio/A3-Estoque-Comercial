@@ -30,7 +30,7 @@ public class EstoqueComercial {
 
             switch (opcao) {
                 case 1 -> CadastroProdutoVisual.exibir(estoque);
-                // case 2 -> movimentacao(estoque, sc);
+                case 2 -> MovimentacaoVisual.exibir(estoque);
                 // case 3 -> ReajusteVisual.exibir(estoque);
                 // case 4 -> RelatorioVisual.exibir(estoque);
                 case 0 -> JOptionPane.showMessageDialog(null, "Sistema finalizado.");
