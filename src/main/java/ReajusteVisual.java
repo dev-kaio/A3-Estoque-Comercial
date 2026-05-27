@@ -1,105 +1,166 @@
-import java.util.ArrayList;
-import java.util.Scanner;
+
+import javax.swing.JOptionPane;
 
 public class ReajusteVisual {
-    public static void exibir(ArrayList<Produto> estoque, Scanner sc) {
-        String continuar;
 
-        do {
-            System.out.println("\n===== REAJUSTE DE PREÇOS =====");
-            System.out.println("1 - Reajustar um produto");
-            System.out.println("2 - Reajustar todos os produtos");
-            System.out.print("Escolha uma opção: ");
+    public static void main(String[] args) {
 
-            int opcao = sc.nextInt();
-            sc.nextLine();
+        Produto[] produtos = new Produto[5];
+
+        produtos[0] = new Produto("f1", 25.0);
+        produtos[1] = new Produto("F2", 10.0);
+        produtos[2] = new Produto("f3", 8.5);
+        produtos[3] = new Produto("f4", 6.0);
+        produtos[4] = new Produto("f5", 15.0);
+
+        String continuar = "S";
+
+        while (continuar.equalsIgnoreCase("S")) {
+
+            String menu = JOptionPane.showInputDialog(
+                    "=== REAJUSTE DE PREÇOS ===\n"
+                    + "1 - Reajustar um produto\n"
+                    + "2 - Reajustar todos os produtos\n"
+                    + "Escolha uma opção:"
+            );
+
+            if (menu == null) {
+                break;
+            }
+
+            int opcao = Integer.parseInt(menu);
 
             switch (opcao) {
 
                 case 1:
-                    reajustarProduto(estoque, sc);
+
+                    String nomeBusca = JOptionPane.showInputDialog(
+                            "Digite o nome do produto:"
+                    );
+
+                    Produto produtoEncontrado = null;
+
+                    for (int i = 0; i < produtos.length; i++) {
+
+                        if (produtos[i].getNome().equalsIgnoreCase(nomeBusca)) {
+                            produtoEncontrado = produtos[i];
+                            break;
+                        }
+                    }
+
+                    if (produtoEncontrado == null) {
+
+                        JOptionPane.showMessageDialog(
+                                null,
+                                "Produto não encontrado!"
+                        );
+
+                    } else {
+
+                        double precoAtual = produtoEncontrado.getPreco();
+
+                        String percStr = JOptionPane.showInputDialog(
+                                "Produto: " + produtoEncontrado.getNome()
+                                + "\nPreço atual: R$ " + precoAtual
+                                + "\nDigite o percentual de reajuste:"
+                        );
+
+                        double percentual = Double.parseDouble(percStr);
+
+                        double novoPreco =
+                                precoAtual * (1 + percentual / 100);
+
+                        String confirmacao = JOptionPane.showInputDialog(
+                                "Novo preço calculado: R$ " + novoPreco
+                                + "\nConfirmar reajuste? (S/N)"
+                        );
+
+                        if (confirmacao.equalsIgnoreCase("S")) {
+
+                            produtoEncontrado.setPreco(novoPreco);
+
+                            JOptionPane.showMessageDialog(
+                                    null,
+                                    "Preço atualizado com sucesso!"
+                                    + "\nNovo preço: R$ "
+                                    + produtoEncontrado.getPreco()
+                            );
+
+                        } else {
+
+                            JOptionPane.showMessageDialog(
+                                    null,
+                                    "Reajuste cancelado!"
+                            );
+                        }
+                    }
+
                     break;
 
                 case 2:
-                    reajustarTodos(estoque, sc);
+
+                    String percGeralStr = JOptionPane.showInputDialog(
+                            "Digite o percentual de reajuste geral:"
+                    );
+
+                    double percentualGeral =
+                            Double.parseDouble(percGeralStr);
+
+                    String confirmacaoGeral =
+                            JOptionPane.showInputDialog(
+                                    "Deseja aplicar "
+                                    + percentualGeral
+                                    + "% em todos os produtos? (S/N)"
+                            );
+
+                    if (confirmacaoGeral.equalsIgnoreCase("S")) {
+
+                        for (int i = 0; i < produtos.length; i++) {
+
+                            double precoAtual = produtos[i].getPreco();
+
+                            double novoPreco =
+                                    precoAtual *
+                                    (1 + percentualGeral / 100);
+
+                            produtos[i].setPreco(novoPreco);
+                        }
+
+                        JOptionPane.showMessageDialog(
+                                null,
+                                "Reajuste geral aplicado com sucesso!"
+                        );
+
+                    } else {
+
+                        JOptionPane.showMessageDialog(
+                                null,
+                                "Reajuste geral cancelado!"
+                        );
+                    }
+
                     break;
 
                 default:
-                    System.out.println("Opção inválida.");
+
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Opção inválida!"
+                    );
             }
 
-            System.out.print("\nDeseja fazer novo reajuste? (S/N): ");
-            continuar = sc.nextLine();
+            continuar = JOptionPane.showInputDialog(
+                    "Deseja fazer novo reajuste? (S/N)"
+            );
 
-        } while (continuar.equalsIgnoreCase("S"));
-
-    }
-
-    private static void reajustarProduto(ArrayList<Produto> estoque, Scanner sc) {
-
-        System.out.print("\nDigite o nome do produto: ");
-        String nome = sc.nextLine();
-
-        Produto produtoEncontrado = null;
-
-        for (Produto p : estoque) {
-            if (p.getNome().equalsIgnoreCase(nome)) {
-                produtoEncontrado = p;
+            if (continuar == null) {
                 break;
             }
         }
 
-        if (produtoEncontrado == null) {
-            System.out.println("Produto não encontrado.");
-            return;
-        }
-
-        System.out.println("\nProduto encontrado:");
-        System.out.println("Nome: " + produtoEncontrado.getNome());
-        System.out.println("Preço atual: R$ " + produtoEncontrado.getPreco());
-
-        System.out.print("Digite o percentual de reajuste: ");
-        double percentual = sc.nextDouble();
-        sc.nextLine();
-
-        double novoPreco = produtoEncontrado.getPreco() * (1 + percentual / 100);
-
-        System.out.println("Novo preço calculado: R$ " + novoPreco);
-
-        System.out.print("Confirma reajuste? (S/N): ");
-        String confirma = sc.nextLine();
-
-        if (confirma.equalsIgnoreCase("S")) {
-
-            produtoEncontrado.setPreco(novoPreco);
-
-            System.out.println("Preço atualizado com sucesso.");
-        } else {
-            System.out.println("Reajuste cancelado.");
-        }
-    }
-
-    private static void reajustarTodos(ArrayList<Produto> estoque, Scanner sc) {
-
-        System.out.print("\nDigite o percentual de reajuste geral: ");
-        double percentual = sc.nextDouble();
-        sc.nextLine();
-
-        System.out.print("Confirma reajuste para TODOS os produtos? (S/N): ");
-        String confirma = sc.nextLine();
-
-        if (confirma.equalsIgnoreCase("S")) {
-
-            for (Produto p : estoque) {
-
-                double novoPreco = p.getPreco() * (1 + percentual / 100);
-
-                p.setPreco(novoPreco);
-            }
-
-            System.out.println("Todos os produtos foram reajustados.");
-        } else {
-            System.out.println("Reajuste geral cancelado.");
-        }
+        JOptionPane.showMessageDialog(
+                null,
+                "Programa encerrado!"
+        );
     }
 }
