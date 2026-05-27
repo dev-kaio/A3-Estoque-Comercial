@@ -1,166 +1,118 @@
-
 import javax.swing.JOptionPane;
 
 public class ReajusteVisual {
 
-    public static void main(String[] args) {
-
-        Produto[] produtos = new Produto[5];
-
-        produtos[0] = new Produto("f1", 25.0);
-        produtos[1] = new Produto("F2", 10.0);
-        produtos[2] = new Produto("f3", 8.5);
-        produtos[3] = new Produto("f4", 6.0);
-        produtos[4] = new Produto("f5", 15.0);
+    public static void exibir(Produto[] estoque) {
 
         String continuar = "S";
 
         while (continuar.equalsIgnoreCase("S")) {
 
-            String menu = JOptionPane.showInputDialog(
-                    "=== REAJUSTE DE PREÇOS ===\n"
-                    + "1 - Reajustar um produto\n"
-                    + "2 - Reajustar todos os produtos\n"
-                    + "Escolha uma opção:"
-            );
+            String menu = """
+                    === REAJUSTE DE PREÇOS ===
+                    1 - Reajustar um produto
+                    2 - Reajustar todos os produtos
+                    Digite a opção desejada:
+                    """;
 
-            if (menu == null) {
-                break;
-            }
+            String entrada = JOptionPane.showInputDialog(menu);
 
-            int opcao = Integer.parseInt(menu);
+            if (entrada == null) break;
+
+            int opcao = Integer.parseInt(entrada);
 
             switch (opcao) {
-
-                case 1:
-
-                    String nomeBusca = JOptionPane.showInputDialog(
-                            "Digite o nome do produto:"
-                    );
-
-                    Produto produtoEncontrado = null;
-
-                    for (int i = 0; i < produtos.length; i++) {
-
-                        if (produtos[i].getNome().equalsIgnoreCase(nomeBusca)) {
-                            produtoEncontrado = produtos[i];
-                            break;
-                        }
-                    }
-
-                    if (produtoEncontrado == null) {
-
-                        JOptionPane.showMessageDialog(
-                                null,
-                                "Produto não encontrado!"
-                        );
-
-                    } else {
-
-                        double precoAtual = produtoEncontrado.getPreco();
-
-                        String percStr = JOptionPane.showInputDialog(
-                                "Produto: " + produtoEncontrado.getNome()
-                                + "\nPreço atual: R$ " + precoAtual
-                                + "\nDigite o percentual de reajuste:"
-                        );
-
-                        double percentual = Double.parseDouble(percStr);
-
-                        double novoPreco =
-                                precoAtual * (1 + percentual / 100);
-
-                        String confirmacao = JOptionPane.showInputDialog(
-                                "Novo preço calculado: R$ " + novoPreco
-                                + "\nConfirmar reajuste? (S/N)"
-                        );
-
-                        if (confirmacao.equalsIgnoreCase("S")) {
-
-                            produtoEncontrado.setPreco(novoPreco);
-
-                            JOptionPane.showMessageDialog(
-                                    null,
-                                    "Preço atualizado com sucesso!"
-                                    + "\nNovo preço: R$ "
-                                    + produtoEncontrado.getPreco()
-                            );
-
-                        } else {
-
-                            JOptionPane.showMessageDialog(
-                                    null,
-                                    "Reajuste cancelado!"
-                            );
-                        }
-                    }
-
-                    break;
-
-                case 2:
-
-                    String percGeralStr = JOptionPane.showInputDialog(
-                            "Digite o percentual de reajuste geral:"
-                    );
-
-                    double percentualGeral =
-                            Double.parseDouble(percGeralStr);
-
-                    String confirmacaoGeral =
-                            JOptionPane.showInputDialog(
-                                    "Deseja aplicar "
-                                    + percentualGeral
-                                    + "% em todos os produtos? (S/N)"
-                            );
-
-                    if (confirmacaoGeral.equalsIgnoreCase("S")) {
-
-                        for (int i = 0; i < produtos.length; i++) {
-
-                            double precoAtual = produtos[i].getPreco();
-
-                            double novoPreco =
-                                    precoAtual *
-                                    (1 + percentualGeral / 100);
-
-                            produtos[i].setPreco(novoPreco);
-                        }
-
-                        JOptionPane.showMessageDialog(
-                                null,
-                                "Reajuste geral aplicado com sucesso!"
-                        );
-
-                    } else {
-
-                        JOptionPane.showMessageDialog(
-                                null,
-                                "Reajuste geral cancelado!"
-                        );
-                    }
-
-                    break;
-
-                default:
-
-                    JOptionPane.showMessageDialog(
-                            null,
-                            "Opção inválida!"
-                    );
+                case 1 -> reajustarUm(estoque);
+                case 2 -> reajustarTodos(estoque);
+                default -> JOptionPane.showMessageDialog(null, "Opção inválida!");
             }
 
-            continuar = JOptionPane.showInputDialog(
-                    "Deseja fazer novo reajuste? (S/N)"
-            );
+            continuar = JOptionPane.showInputDialog("Deseja fazer novo reajuste? (S/N)");
 
-            if (continuar == null) {
-                break;
+            if (continuar == null) break;
+        }
+
+        JOptionPane.showMessageDialog(null, "Reajuste encerrado.");
+    }
+
+    private static void reajustarUm(Produto[] estoque) {
+
+        String nomeBusca = JOptionPane.showInputDialog("Digite o nome do produto:");
+
+        if (nomeBusca == null) return;
+
+        Produto produtoEncontrado = buscarProduto(estoque, nomeBusca);
+
+        if (produtoEncontrado == null) {
+            JOptionPane.showMessageDialog(null, "Produto não encontrado!");
+            return;
+        }
+
+        double precoAtual = produtoEncontrado.getPreco();
+
+        String percStr = JOptionPane.showInputDialog(
+                "Produto: " + produtoEncontrado.getNome()
+                + "\nPreço atual: R$ " + precoAtual
+                + "\nDigite o percentual de reajuste:"
+        );
+
+        if (percStr == null) return;
+
+        double percentual = Double.parseDouble(percStr);
+        double novoPreco = precoAtual * (1 + percentual / 100);
+
+        String confirmacao = JOptionPane.showInputDialog(
+                "Novo preço calculado: R$ " + String.format("%.2f", novoPreco)
+                + "\nConfirmar reajuste? (S/N)"
+        );
+
+        if (confirmacao != null && confirmacao.equalsIgnoreCase("S")) {
+            produtoEncontrado.setPreco(novoPreco);
+            JOptionPane.showMessageDialog(null,
+                    "Preço atualizado com sucesso!"
+                    + "\nNovo preço: R$ " + String.format("%.2f", produtoEncontrado.getPreco())
+            );
+        } else {
+            JOptionPane.showMessageDialog(null, "Reajuste cancelado!");
+        }
+    }
+
+    private static void reajustarTodos(Produto[] estoque) {
+
+        String percGeralStr = JOptionPane.showInputDialog("Digite o percentual de reajuste geral:");
+
+        if (percGeralStr == null) return;
+
+        double percentualGeral = Double.parseDouble(percGeralStr);
+
+        String confirmacao = JOptionPane.showInputDialog(
+                "Deseja aplicar " + percentualGeral + "% em todos os produtos? (S/N)"
+        );
+
+        if (confirmacao != null && confirmacao.equalsIgnoreCase("S")) {
+
+            for (int i = 0; i < estoque.length; i++) {
+                if (estoque[i] != null) {
+                    double novoPreco = estoque[i].getPreco() * (1 + percentualGeral / 100);
+                    estoque[i].setPreco(novoPreco);
+                }
+            }
+
+            JOptionPane.showMessageDialog(null, "Reajuste geral aplicado com sucesso!");
+
+        } else {
+            JOptionPane.showMessageDialog(null, "Reajuste geral cancelado!");
+        }
+    }
+
+    private static Produto buscarProduto(Produto[] estoque, String nome) {
+
+        for (int i = 0; i < estoque.length; i++) {
+            if (estoque[i] != null && estoque[i].getNome().equalsIgnoreCase(nome)) {
+                return estoque[i];
             }
         }
 
-        JOptionPane.showMessageDialog(
-                null,
-                "Programa encerrado!"
-        );
+        return null;
     }
 }

@@ -1,3 +1,4 @@
+
 import javax.swing.*;
 
 public class EstoqueComercial {
@@ -8,7 +9,9 @@ public class EstoqueComercial {
     }
 
     /**
-     * Exibe o menu principal do sistema e direciona para as funcionalidades correspondentes.
+     * Exibe o menu principal do sistema e direciona para as funcionalidades
+     * correspondentes.
+     *
      * @param estoque
      */
     public static void exibirMenu(Produto[] estoque) {
@@ -29,12 +32,17 @@ public class EstoqueComercial {
             opcao = Integer.parseInt(JOptionPane.showInputDialog(menu));
 
             switch (opcao) {
-                case 1 -> CadastroProdutoVisual.exibir(estoque);
-                case 2 -> MovimentacaoVisual.exibir(estoque);
-                // case 3 -> ReajusteVisual.exibir(estoque);
+                case 1 ->
+                    CadastroProdutoVisual.exibir(estoque);
+                case 2 ->
+                    MovimentacaoVisual.exibir(estoque);
+                case 3 ->
+                    ReajusteVisual.exibir(estoque);
                 // case 4 -> RelatorioVisual.exibir(estoque);
-                case 0 -> JOptionPane.showMessageDialog(null, "Sistema finalizado.");
-                default -> JOptionPane.showMessageDialog(null, "Opção inválida!");
+                case 0 ->
+                    JOptionPane.showMessageDialog(null, "Sistema finalizado.");
+                default ->
+                    JOptionPane.showMessageDialog(null, "Opção inválida!");
             }
 
         } while (opcao != 0);
