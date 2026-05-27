@@ -7,6 +7,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
+/**
+ * Classe responsável por gerar e exibir relatórios do estoque comercial, como lista de preços e balanço físico-financeiro, utilizando interfaces gráficas para melhor visualização.
+ */
 public class RelatorioVisual {
 
     /**
