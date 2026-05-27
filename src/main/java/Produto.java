@@ -21,10 +21,6 @@ public class Produto {
         this.quantidadeEstoque = quantidadeEstoque;
     }
 
-    Produto(String arroz, double d) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
     /**
      * Getters e Setters para os atributos do produto.
      */
