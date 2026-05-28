@@ -3,6 +3,10 @@ import javax.swing.*;
 
 public class EstoqueComercial {
 
+    /**
+     * Ponto de entrada do sistema de estoque comercial. Inicializa o vetor de produtos e exibe o menu principal para o usuário.
+     * @param args
+     */
     public static void main(String[] args) {
         Produto[] estoque = new Produto[50];
         exibirMenu(estoque);
@@ -32,17 +36,12 @@ public class EstoqueComercial {
             opcao = Integer.parseInt(JOptionPane.showInputDialog(menu));
 
             switch (opcao) {
-                case 1 ->
-                    CadastroProdutoVisual.exibir(estoque);
-                case 2 ->
-                    MovimentacaoVisual.exibir(estoque);
-                case 3 ->
-                    ReajusteVisual.exibir(estoque);
-                // case 4 -> RelatorioVisual.exibir(estoque);
-                case 0 ->
-                    JOptionPane.showMessageDialog(null, "Sistema finalizado.");
-                default ->
-                    JOptionPane.showMessageDialog(null, "Opção inválida!");
+                case 1 -> CadastroProdutoVisual.exibir(estoque);
+                case 2 -> MovimentacaoVisual.exibir(estoque);
+                case 3 -> ReajusteVisual.exibir(estoque);
+                case 4 -> RelatorioVisual.exibir(estoque);
+                case 0 -> JOptionPane.showMessageDialog(null, "Sistema finalizado.");
+                default -> JOptionPane.showMessageDialog(null, "Opção inválida!");
             }
 
         } while (opcao != 0);

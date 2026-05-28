@@ -122,7 +122,7 @@ public class MovimentacaoVisual {
      * função auxiliar para evitar repetição de código nas movimentações
      * @param estoque
      * @param nome
-     * @return
+     * @return Produto encontrado ou null se não existir
      */
     private static Produto buscar(Produto[] estoque, String nome) {
         for (Produto p : estoque) {
@@ -136,7 +136,7 @@ public class MovimentacaoVisual {
     /**
      * Lê a quantidade de produtos para entrada ou saída, garantindo que seja um número inteiro positivo e permitindo cancelamento da operação.
      * função auxiliar para evitar repetição de código nas movimentações
-     * @return
+     * @return Quantidade válida ou -1 se a operação for cancelada
      */
     private static int lerQuantidade() {
         while (true) {
@@ -162,7 +162,7 @@ public class MovimentacaoVisual {
      * Lê um texto do usuário com um prompt personalizado, permitindo cancelamento da operação.
      * função auxiliar para evitar repetição de código nas movimentações
      * @param prompt
-     * @return
+     * @return Texto digitado ou null se a operação for cancelada
      */
     private static String lerTexto(String prompt) {
         String valor = JOptionPane.showInputDialog(null, prompt, "Entrada", JOptionPane.PLAIN_MESSAGE);
@@ -174,7 +174,7 @@ public class MovimentacaoVisual {
      * Exibe uma caixa de diálogo de confirmação com uma mensagem personalizada e retorna true se o usuário confirmar a ação.
      * função auxiliar para evitar repetição de código nas movimentações
      * @param mensagem
-     * @return
+     * @return true se o usuário clicar em "Sim", false caso contrário
      */
     private static boolean confirmar(String mensagem) {
         int resposta = JOptionPane.showConfirmDialog(null, mensagem, "Confirmação",

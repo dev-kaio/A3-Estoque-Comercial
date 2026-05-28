@@ -267,7 +267,7 @@ public class CadastroProdutoVisual {
      * Lê um texto do usuário usando JOptionPane, exibindo um prompt personalizado e retornando o valor digitado. Se o usuário cancelar a entrada, retorna null e exibe uma mensagem de cancelamento.
      *
      * @param prompt
-     * @return
+     * @return Texto digitado ou null se a operação for cancelada
      */
     private static String lerTexto(String prompt) {
         String valor = JOptionPane.showInputDialog(null, prompt, "Entrada", JOptionPane.PLAIN_MESSAGE);
@@ -282,7 +282,7 @@ public class CadastroProdutoVisual {
      * Lê um nome de produto garantindo que seja único no estoque, utilizando JOptionPane para solicitar a entrada do usuário. Se o nome já existir, exibe uma mensagem de erro e solicita um novo nome até que seja válido ou o usuário cancele a operação.
      *
      * @param estoque
-     * @return
+     * @return Nome único ou null se a operação for cancelada
      */
     private static String lerNomeUnico(Produto[] estoque) {
         while (true) {
@@ -311,7 +311,7 @@ public class CadastroProdutoVisual {
     /**
      * Lê um preço válido (maior que 0) via JOptionPane, garantindo que o valor seja numérico e positivo. Se o usuário cancelar a entrada, retorna -1 e exibe uma mensagem de cancelamento.
      *
-     * @return
+     * @return Preço válido ou -1 se a operação for cancelada
      */
     private static double lerPreco() {
         while (true) {
@@ -337,7 +337,7 @@ public class CadastroProdutoVisual {
      * Lê uma quantidade válida (maior que 0 ou zero dependendo do parâmetro) via JOptionPane.
      *
      * @param aceitaZero
-     * @return
+     * @return Quantidade válida ou -1 se a operação for cancelada
      */
     private static int lerQuantidade(boolean aceitaZero) {
         while (true) {
@@ -365,7 +365,7 @@ public class CadastroProdutoVisual {
      * Exibe uma caixa de diálogo de confirmação com a mensagem fornecida e retorna true se o usuário clicar em "Sim" ou false se clicar em "Não".
      *
      * @param mensagem
-     * @return
+     * @return true se o usuário confirmar a ação, false caso contrário
      */
     private static boolean confirmar(String mensagem) {
         int resposta = JOptionPane.showConfirmDialog(null, mensagem, "Confirmação",
@@ -408,7 +408,7 @@ public class CadastroProdutoVisual {
      *
      * @param estoque
      * @param nome
-     * @return
+     * @return Produto encontrado ou null se não existir
      */
     private static Produto buscar(Produto[] estoque, String nome) {
         for (Produto p : estoque) {

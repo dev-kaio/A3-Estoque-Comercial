@@ -53,7 +53,7 @@ public class RelatorioVisual {
      * Conta quantos produtos estão cadastrados no estoque (não nulos).
      * subrotina auxiliar
      * @param estoque
-     * @return
+     * @return quantidade de produtos cadastrados
      */
     private static int contarProdutos(Produto[] estoque) {
         int count = 0;
@@ -156,7 +156,7 @@ public class RelatorioVisual {
      * Cria um novo vetor contendo apenas os produtos cadastrados (não nulos) para facilitar a ordenação e exibição nos relatórios.
      * subrotina auxiliar
      * @param estoque
-     * @return
+     * @return vetor de produtos não nulos
      */
     private static Produto[] copiarNaoNulos(Produto[] estoque) {
         int total = contarProdutos(estoque);
