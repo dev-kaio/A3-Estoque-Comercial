@@ -1,7 +1,14 @@
 import javax.swing.JOptionPane;
 
+/**
+ * Classe responsável por gerenciar as movimentações de entrada e saída de produtos no estoque comercial, utilizando interfaces gráficas para facilitar a interação do usuário.
+ */
 public class MovimentacaoVisual {
 
+    /**
+     * Exibe o menu de movimentação e direciona para as opções de entrada ou saída de produtos.
+     * @param estoque
+     */
     public static void exibir(Produto[] estoque) {
         int opcao;
 
@@ -34,8 +41,10 @@ public class MovimentacaoVisual {
         } while (opcao != 0);
     }
 
-    // ===================== ENTRADA =====================
-
+    /**
+     * Registra a entrada de um produto no estoque.
+     * @param estoque
+     */
     private static void registrarEntrada(Produto[] estoque) {
         mostrarTitulo("Entrada de Produto");
 
@@ -67,8 +76,10 @@ public class MovimentacaoVisual {
         }
     }
 
-    // ===================== SAÍDA =====================
-
+    /**
+     * Registra a saída de um produto do estoque, com validação para evitar estoque negativo.
+     * @param estoque
+     */
     private static void registrarSaida(Produto[] estoque) {
         mostrarTitulo("Saída de Produto");
 
@@ -106,8 +117,13 @@ public class MovimentacaoVisual {
         }
     }
 
-    // ===================== AUXILIARES =====================
-
+    /**
+     * Busca um produto no estoque pelo nome, ignorando diferenças de maiúsculas e minúsculas.
+     * função auxiliar para evitar repetição de código nas movimentações
+     * @param estoque
+     * @param nome
+     * @return
+     */
     private static Produto buscar(Produto[] estoque, String nome) {
         for (Produto p : estoque) {
             if (p != null && p.getNome().equalsIgnoreCase(nome)) {
@@ -117,6 +133,11 @@ public class MovimentacaoVisual {
         return null;
     }
 
+    /**
+     * Lê a quantidade de produtos para entrada ou saída, garantindo que seja um número inteiro positivo e permitindo cancelamento da operação.
+     * função auxiliar para evitar repetição de código nas movimentações
+     * @return
+     */
     private static int lerQuantidade() {
         while (true) {
             String entrada = JOptionPane.showInputDialog(null, "Informe a quantidade:", "Quantidade", JOptionPane.PLAIN_MESSAGE);
@@ -137,22 +158,44 @@ public class MovimentacaoVisual {
         }
     }
 
+    /**
+     * Lê um texto do usuário com um prompt personalizado, permitindo cancelamento da operação.
+     * função auxiliar para evitar repetição de código nas movimentações
+     * @param prompt
+     * @return
+     */
     private static String lerTexto(String prompt) {
         String valor = JOptionPane.showInputDialog(null, prompt, "Entrada", JOptionPane.PLAIN_MESSAGE);
         if (valor == null) mostrarMensagem("Operação cancelada.");
         return valor;
     }
 
+    /**
+     * Exibe uma caixa de diálogo de confirmação com uma mensagem personalizada e retorna true se o usuário confirmar a ação.
+     * função auxiliar para evitar repetição de código nas movimentações
+     * @param mensagem
+     * @return
+     */
     private static boolean confirmar(String mensagem) {
         int resposta = JOptionPane.showConfirmDialog(null, mensagem, "Confirmação",
                 JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
         return resposta == JOptionPane.YES_OPTION;
     }
 
+    /**
+     * Exibe uma mensagem de informação para o usuário.
+     * função auxiliar para evitar repetição de código nas movimentações
+     * @param mensagem
+     */
     private static void mostrarMensagem(String mensagem) {
         JOptionPane.showMessageDialog(null, mensagem, "Informação", JOptionPane.INFORMATION_MESSAGE);
     }
 
+    /**
+     * Exibe um título para a seção de movimentação, formatado em caixa alta e com destaque.
+     * função auxiliar para evitar repetição de código nas movimentações
+     * @param titulo
+     */
     private static void mostrarTitulo(String titulo) {
         JOptionPane.showMessageDialog(null, "=== " + titulo.toUpperCase() + " ===",
                 titulo, JOptionPane.INFORMATION_MESSAGE);
